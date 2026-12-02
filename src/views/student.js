@@ -72,6 +72,7 @@ export function classPage(cls, { label = '오늘의 수업' } = {}) {
 ${notice(cls)}
 <section class="card hero">
   <p class="eyebrow">${esc(label)}</p>
+  ${cls.lessonDate ? `<p class="dim">${esc(dateShort(`${cls.lessonDate}T12:00:00+09:00`))} 수업</p>` : ''}
   <h1>${esc(cls.title)}</h1>
   ${cls.description ? `<p class="lead">${esc(cls.description)}</p>` : ''}
   ${codes.length > 1 ? `<p class="copyhint">아래에서 필요한 코드를 골라 복사하세요.</p>` : ''}
@@ -135,7 +136,7 @@ ${
     .map(
       (c) => `<li><a href="/classes/${c.id}">
       <span class="ct">${esc(c.title)}${c.isCurrent ? '<em class="badge">오늘 수업</em>' : ''}</span>
-      <span class="cd">${esc(dateShort(c.createdAt))}</span>
+      <span class="cd">${esc(dateShort(c.lessonDate ? `${c.lessonDate}T12:00:00+09:00` : c.createdAt))}</span>
     </a></li>`,
     )
     .join('\n  ')}

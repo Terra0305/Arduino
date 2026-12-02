@@ -140,6 +140,7 @@ const USAGE = `사용법:
   admin-cli.mjs list
   admin-cli.mjs create <spec.json 경로 또는 JSON 문자열>
   admin-cli.mjs update <classId> <spec.json 경로 또는 JSON 문자열>
+  admin-cli.mjs date <classId> <YYYY-MM-DD>
   admin-cli.mjs current <classId>
   admin-cli.mjs release-next <classId>
   admin-cli.mjs release <classId> <codeIndex> <0|1>
@@ -178,6 +179,15 @@ export async function run(argv) {
     const spec = await loadSpec(args[0]);
     const result = await postForm('/admin/classes', classFormParams(spec));
     return `만들었어요 → ${result.location}`;
+  }
+
+  if (cmd === 'date') {
+    const [id, date] = args;
+    if (!/^\d+$/.test(id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) {
+      throw new Error('date <classId> <YYYY-MM-DD> 형태로 주세요.');
+    }
+    await postForm(`/admin/classes/${id}/date`, new URLSearchParams({ lessonDate: date }));
+    return `#${id} 수업 날짜를 ${date}로 바꿨어요.`;
   }
 
   if (cmd === 'update') {

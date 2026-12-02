@@ -249,6 +249,21 @@ async function handleAdmin(req, res, url) {
     return html(res, admin.classFormPage({ cls }));
   }
 
+  const dateMatch = pathname.match(/^\/admin\/classes\/(\d+)\/date$/);
+  if (dateMatch && req.method === 'POST') {
+    const id = Number(dateMatch[1]);
+    const cls = await store.getClass(id);
+    if (!cls) return notFound(res);
+    const date = String((await readForm(req)).get('lessonDate') || '').trim();
+    if (date && (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(date)
+      || !Number.isFinite(Date.parse(`${date}T12:00:00Z`))
+      || new Date(`${date}T12:00:00Z`).toISOString().slice(0, 10) !== date)) {
+      return html(res, admin.classFormPage({ cls, error: '수업 날짜를 올바르게 입력해 주세요.' }), 400);
+    }
+    await store.setClassDate(id, date || null);
+    return redirect(res, '/admin/classes');
+  }
+
   const saveMatch = pathname.match(/^\/admin\/classes\/(\d+)$/);
   if (saveMatch && req.method === 'POST') {
     const id = Number(saveMatch[1]);

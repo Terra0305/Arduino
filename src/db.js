@@ -91,6 +91,7 @@ async function initialize() {
   await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS feedback TEXT NOT NULL DEFAULT ''`;
   await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS feedback_at TIMESTAMPTZ`;
   await sql`ALTER TABLE classes ADD COLUMN IF NOT EXISTS codes JSONB NOT NULL DEFAULT '[]'::jsonb`;
+  await sql`ALTER TABLE classes ADD COLUMN IF NOT EXISTS lesson_date DATE`;
 
   // 한 개짜리 코드 칸을 사용하던 기존 수업은 제목이 붙은 코드 목록으로 자동 변환한다.
   await sql`
@@ -119,7 +120,8 @@ const CLASS_SELECT = `
   SELECT id, title, description, code, codes, materials,
          wiring_description AS "wiringDescription",
          wiring_image AS "wiringImage",
-         notice, is_current, created_at, updated_at
+         notice, is_current, created_at, updated_at,
+         to_char(lesson_date, 'YYYY-MM-DD') AS "lessonDate"
     FROM classes`;
 
 function toClass(row) {
@@ -148,6 +150,7 @@ function toClass(row) {
     notice: row.notice,
     isCurrent: row.is_current === true,
     createdAt: row.created_at,
+    lessonDate: row.lessonDate || null,
     updatedAt: row.updated_at,
   };
 }
@@ -169,6 +172,10 @@ export async function getCurrentClass() {
 export async function getClass(id) {
   const rows = await sql.query(`${CLASS_SELECT} WHERE id = $1`, [id]);
   return toClass(rows[0]);
+}
+
+export async function setClassDate(id, date) {
+  await sql`UPDATE classes SET lesson_date = ${date}::date, updated_at = now() WHERE id = ${id}`;
 }
 
 export async function listClasses() {

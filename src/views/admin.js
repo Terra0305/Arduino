@@ -149,7 +149,7 @@ ${classes
     (c) => `<li class="${c.isCurrent ? 'is-current' : ''}">
   <div class="cinfo">
     <p class="bigtitle">${esc(c.title)}${c.isCurrent ? '<em class="badge">현재 수업</em>' : ''}</p>
-    <p class="dim">${esc(dateShort(c.createdAt))}${c.description ? ` · ${esc(c.description)}` : ''}</p>
+    <p class="dim">${esc(dateShort(c.lessonDate ? `${c.lessonDate}T12:00:00+09:00` : c.createdAt))}${c.description ? ` · ${esc(c.description)}` : ''}</p>
   </div>
   <div class="cbtns">
     <a class="btn" href="/admin/classes/${c.id}/edit">수정</a>
@@ -193,6 +193,12 @@ export function classFormPage({ cls = null, error = '' }) {
   const body = `
 <h1 class="pagetitle">${isNew ? '새 수업 만들기' : '수업 수정'}</h1>
 ${error ? `<p class="error">${esc(error)}</p>` : ''}
+${isNew ? '' : `<form class="card form" method="post" action="/admin/classes/${cls.id}/date">
+  <label for="lessonDate">수업 날짜</label>
+  <input type="date" id="lessonDate" name="lessonDate" value="${esc(cls.lessonDate || '')}">
+  <p class="dim">날짜만 따로 저장합니다. 비워 두면 등록 날짜를 표시합니다.</p>
+  <button class="btn primary" type="submit">수업 날짜 저장</button>
+</form>`}
 <form class="card form" method="post" action="${isNew ? '/admin/classes' : `/admin/classes/${cls.id}`}" id="classform">
   <label for="title">수업 제목</label>
   <input type="text" id="title" name="title" value="${esc(v.title)}" placeholder="LCD에 글자 띄우기" required>

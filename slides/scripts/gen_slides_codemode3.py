@@ -464,6 +464,13 @@ slides.append(body(15, "🏆 도전 미션", """  <p class="lead">모든 단계�
     <div class="ccard"><span class="badge">도전 3 🔥</span><div class="q">오른쪽으로 돌릴수록 어두워지게!</div><div class="h">map의 숫자 순서를 바꿔 보세요.</div><div class="code-box"><span class="k">map</span>(sensorValue,<br>    0, 1023, <span class="n">255, 0</span>)</div></div>
   </div>"""))
 
+# 도전 미션 해답
+slides.append(body(0, "✅ 도전 미션 해답 " + HINT, """  <div class="cgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+    <div class="ccard"><span class="badge">도전 1</span><div class="q">가운데 구간이 넓어져요</div><div class="h">200보다 작으면 <b>어둡게(30)</b>, 800보다 작으면 <b>중간(100)</b>, 나머지는 <b>가장 밝게(255)</b>예요. 중간 밝기로 머무는 구간이 더 넓어져요.</div><div class="code-box" style="font-size:26px;padding:24px 22px"><span class="k">if</span> (sensorValue &lt; <span class="n">200</span>)<br><span class="k">else if</span> (sensorValue &lt; <span class="n">800</span>)</div></div>
+    <div class="ccard"><span class="badge">도전 2 🔥</span><div class="q">7번 핀은 밝기를 못 바꿔요</div><div class="h">7번은 <b>~ 표시가 없는 핀</b>이라 켜짐/꺼짐만 돼요. 100은 <b>꺼지고</b>, 200은 <b>그냥 켜져요</b>. 밝기는 <b>~ 표시 핀(3, 5, 6, 9, 10, 11)</b>에서만 바뀌어요.</div><div class="code-box" style="font-size:26px;padding:24px 22px"><span class="k">analogWrite</span>(ledPin, <span class="n">100</span>);<br><span class="k">analogWrite</span>(ledPin, <span class="n">200</span>);</div></div>
+    <div class="ccard"><span class="badge">도전 3 🔥</span><div class="q">255와 0 순서를 바꾸면 돼요</div><div class="h">오른쪽으로 돌려 <b>숫자가 커질수록</b> 밝기는 <b>작아져요</b>. 왼쪽 끝(0)이 가장 밝고, 오른쪽 끝(1023)이 꺼져요.</div><div class="code-box" style="font-size:26px;padding:24px 22px"><span class="k">map</span>(sensorValue,<br>    0, 1023, <span class="n">255, 0</span>)</div></div>
+  </div>"""))
+
 # 16 오늘 배운 것
 slides.append(body(16, "📖 오늘 배운 것", """  <div class="recap">
     <div class="recap-row"><span class="term">analogRead()</span><span class="def">센서의 숫자를 읽어요</span></div>
@@ -530,7 +537,7 @@ slides.append(f"""<div class="slide slide-body" id="slide-0">
   <h2 class="slide-title">강사용 메모 ① 수업 포인트</h2>
   <ul class="tlist">
     <li><b>복습 퀴즈</b>는 지난 시간(조도센서) 퀴즈 3개를 그대로 썼어요. 정답은 바로 다음 슬라이드예요.</li>
-    <li><b>단계 정답 슬라이드(2·3·4단계 바로 뒤)</b>는 아이들이 막혔을 때만 넘겨 보여 주세요.</li>
+    <li><b>단계 정답 슬라이드(2·3·4단계 바로 뒤)</b>와 <b>도전 미션 해답</b>은 아이들이 막혔거나 도전이 끝난 뒤에만 넘겨 보여 주세요.</li>
     <li><b>가변저항은 오른쪽으로 돌릴수록 밝아져요</b>(오른쪽 다리 5V, 왼쪽 GND). 가변저항 모델에 따라 반대일 수 있으니 수업 전에 한 번 돌려 보세요.</li>
     <li><b>PWM은 설명하지 않아요.</b> “밝기를 바꿀 수 있는 특별한 핀(~ 표시)”이라고만 말해요.</li>
     <li><b>map()은 문법 문제로 내지 않아요.</b> “센서의 0~1023 숫자를 LED가 쓰는 0~255 숫자로 비율 그대로 바꿔주는 코드”라고만 설명해요. 괄호 속 숫자 5개의 뜻과 예시 5개(0→0, 256→63, 512→127, 768→191, 1023→255)는 슬라이드에 있어요. 공식은 설명하지 않아요.</li>
